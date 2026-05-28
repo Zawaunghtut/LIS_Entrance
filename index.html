@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>လမ်းညွှန် | စာကြည့်တိုက်နှင့် သုတပညာ ဝင်ခွင့်စာမေးပွဲ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-deep: #0f2b3d;
+            --primary-dark: #1e4a6b;
+            --primary: #2c6e9e;
+            --primary-light: #eef2fa;
+            --secondary: #e6b422;
+            --accent-teal: #2c8f7c;
+            --text-dark: #1f2c38;
+            --text-muted: #4a5b6e;
+            --border-soft: #e2e8f0;
+            --card-white: #ffffff;
+            --bg-soft: #f9fafb;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: var(--bg-soft);
+            color: var(--text-dark);
+            line-height: 1.65;
+            scroll-behavior: smooth;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, var(--primary-deep) 0%, var(--primary-dark) 45%, var(--primary) 100%);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 1.8rem;
+            border-bottom-right-radius: 1.8rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            opacity: 0.88;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .main-container {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-soft);
+            padding-bottom: 0.75rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-muted);
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 6px rgba(44, 110, 158, 0.2);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeMoveUp 0.3s ease-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeMoveUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 1.2rem;
+            box-shadow: var(--shadow-md);
+            padding: 1.6rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-soft);
+            transition: box-shadow 0.2s;
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            border-left: 5px solid var(--secondary);
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 1rem 0 0.6rem 0;
+        }
+
+        .definition-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .definition-list li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .definition-list li::before {
+            content: "📘";
+            position: absolute;
+            left: -0.2rem;
+            top: 0;
+            font-size: 0.9rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 1rem;
+            margin-top: 1rem;
+        }
+
+        .lit-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .lit-table th {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 1rem 0.8rem;
+            font-weight: 700;
+            text-align: left;
+            border-bottom: 2px solid var(--border-soft);
+        }
+
+        .lit-table td {
+            padding: 0.85rem 0.8rem;
+            border-bottom: 1px solid var(--border-soft);
+            vertical-align: top;
+        }
+
+        .lit-table tr:hover {
+            background-color: #fefaf0;
+        }
+
+        .search-box {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 60px;
+            background: white;
+            transition: 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 110, 158, 0.2);
+        }
+
+        .trans-block {
+            background: #f8fafc;
+            border-left: 6px solid var(--accent-teal);
+            padding: 1.4rem 1.8rem;
+            margin: 1.5rem 0;
+            border-radius: 1rem;
+            line-height: 1.7;
+        }
+
+        .myanmar-trans {
+            background: #f1f9f8;
+            border-left-color: var(--primary);
+        }
+
+        .essay-text {
+            margin-bottom: 1.6rem;
+            text-align: justify;
+        }
+
+        @media (max-width: 680px) {
+            .hero h1 {
+                font-size: 1.45rem;
+            }
+            .main-container {
+                padding: 0 1rem;
+            }
+            .card {
+                padding: 1.2rem;
+            }
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+            .lit-table th, .lit-table td {
+                padding: 0.6rem 0.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tabs-nav {
+                gap: 0.4rem;
+            }
+            .tab-btn {
+                flex: 1 0 auto;
+                text-align: center;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin: 2.5rem 1rem 1.8rem;
+            font-size: 0.8rem;
+            color: #6c7a8e;
+            border-top: 1px solid var(--border-soft);
+            padding-top: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>📚 စာကြည့်တိုက်နှင့် သုတပညာ <br>ဝင်ခွင့်စာမေးပွဲ လမ်းညွှန်</h1>
+    <p>မြန်မာစာဆိုများ · စာကြည့်တိုက်ပညာ အခြေခံများ · ဘာသာပြန်နှင့် အက်ဆေး (အင်္ဂလိပ်)</p>
+</header>
+
+<div class="main-container">
+    <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="tab1">📖 စာဆိုတော်များ (၁၀၀)</button>
+        <button class="tab-btn" data-tab="tab2">📘 ပညာရပ် အဓိပ္ပာယ်များ</button>
+        <button class="tab-btn" data-tab="tab3">🔄 ဘာသာပြန် (Translation)</button>
+        <button class="tab-btn" data-tab="tab4">✍️ Library Essay (English)</button>
+    </div>
+
+    <!-- TAB 1: 100 Myanmar Literary Figures -->
+    <div id="tab1" class="tab-panel active">
+        <div class="card">
+            <h2>မြန်မာစာပေသမိုင်းတစ်လျှောက် ထင်ရှားသော စာဆိုတော် / စာရေးဆရာ ၁၀၀ နှင့် လက်ရာများ</h2>
+            <div class="search-box">
+                <input type="text" id="authorSearch" placeholder="🔍 စာဆိုအမည် သို့မဟုတ် စာပေလက်ရာအမည်ဖြင့် ရှာဖွေပါ...">
+            </div>
+            <div class="table-wrapper">
+                <table class="lit-table" id="literatureTable">
+                    <thead>
+                        <tr><th>စဉ်</th><th>စာဆိုတော် / စာရေးဆရာ</th><th>ထင်ရှားသော လက်ရာ/စာပေ</th><th>ခေတ်ကာလ</th></tr>
+                    </thead>
+                    <tbody id="litTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: Technical Definitions (Classification, Cataloguing, Reference) -->
+    <div id="tab2" class="tab-panel">
+        <div class="card">
+            <h2>၁။ မျိုးတူစုခွဲခြားခြင်း (Classification)</h2>
+            <h3>အဓိပ္ပာယ်ဖွင့်ဆိုချက်</h3>
+            <p>စာကြည့်တိုက်အတွင်းရှိ စာအုပ်စာတမ်းများကို ၎င်းတို့၏ <strong>အကြောင်းအရာ (Subject)</strong> အလိုက် စနစ်တကျ အုပ်စုဖွဲ့ကာ စင်ပေါ်စီစဉ်ခြင်း ဖြစ်သည်။ ရည်ရွယ်ချက်မှာ စာဖတ်သူ မိမိလိုချင်သော ဘာသာရပ်ဆိုင်ရာစာအုပ်များကို လွယ်လွယ်ကူကူ တစ်နေရာတည်းတွင် တွေ့ရှိစေရန် ဖြစ်သည်။</p>
+            <h3>အဓိက ခွဲခြားစနစ်ကြီးများ</h3>
+            <ul class="definition-list">
+                <li><strong>DDC (Dewey Decimal Classification)</strong> – ၀၀၀ မှ ၉၉၉ အထိ ဂဏန်းသုံးစနစ်၊ ကမ္ဘာ့အသုံးအများဆုံး</li>
+                <li><strong>LCC (Library of Congress Classification)</strong> – အက္ခရာနှင့် ဂဏန်းတွဲသုံး (Alphanumeric)၊ တက္ကသိုလ်ကြီးများတွင် သုံး</li>
+                <li><strong>CC (Colon Classification)</strong> – S.R. Ranganathan ၏ Facet သဘောတရား (PMEST) ကိုအခြေခံသည်</li>
+                <li><strong>UDC (Universal Decimal Classification)</strong> – DDC ကိုအခြေခံ၍ သင်္ကေတများ ထပ်ဆောင်းပါ</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>၂။ ကတ်တလောက်ပြုစုခြင်း (Cataloguing)</h2>
+            <h3>အဓိပ္ပာယ်</h3>
+            <p>စာကြည့်တိုက်ရှိ သုတရင်းမြစ်များအားလုံးကို စံညွှန်းများအတိုင်း မှတ်တမ်းတင်ကာ <strong>ရှာဖွေရေးအညွှန်း</strong> ပြုလုပ်ခြင်း ဖြစ်သည်။ OPAC (အွန်လိုင်းကတ်တလောက်) မှတစ်ဆင့် စာအုပ်စာရင်းရှာဖွေနိုင်သည်။</p>
+            <h3>စံနှုန်းများနှင့် ပုံစံများ</h3>
+            <ul>
+                <li><strong>AACR2 / RDA:</strong> ရိုးရာနှင့် ဒစ်ဂျစ်တယ် ကတ်တလောက်စည်းမျဉ်း</li>
+                <li><strong>MARC 21:</strong> ကွန်ပျူတာဖတ်နိုင်သော ကတ်တလောက်ဖော်မတ်</li>
+                <li><strong>OPAC (Online Public Access Catalog):</strong> ခေတ်မီစာကြည့်တိုက်များ၏ အဓိက ရှာဖွေရေးကိရိယာ</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>၃။ ရည်ညွှန်းလုပ်ငန်း (Reference Service)</h2>
+            <h3>အဓိပ္ပာယ်</h3>
+            <p>စာဖတ်သူ၏ သုတရှာဖွေမှုကို <strong>တိုက်ရိုက်ကူညီညွှန်ပြခြင်း</strong>၊ အချက်အလက်ပေးခြင်းနှင့် သုတေသနအကူအညီများ ဆောင်ရွက်ပေးခြင်း ဖြစ်သည်။ ရည်ညွှန်းစာအုပ်စင်များတွင် စွယ်စုံကျမ်း၊ အဘိဓာန်၊ နှစ်ချုပ်စာအုပ်၊ လမ်းညွှန်များ ပါဝင်သည်။</p>
+            <h3>အဓိက ရည်ညွှန်းစာအုပ်စာရင်း</h3>
+            <ul>
+                <li>📚 စွယ်စုံကျမ်း (Encyclopedia)</li>
+                <li>📖 အဘိဓာန် (Dictionary)</li>
+                <li>📅 နှစ်ချုပ်စာအုပ် / အယ်မာနက် (Yearbook / Almanac)</li>
+                <li>📌 လမ်းညွှန် (Directory) / အတ္ထုပ္ပတ္တိအဘိဓာန်</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- TAB 3: Translation (same as before) -->
+    <div id="tab3" class="tab-panel">
+        <div class="card">
+            <h2>ဘာသာပြန်လေ့ကျင့်ခန်း (အင်္ဂလိပ် → မြန်မာ)</h2>
+            <div class="trans-block">
+                <strong>📄 မူရင်း (English Passage)</strong><br>
+                "The integration of Artificial Intelligence (AI) is rapidly transforming the landscape of modern libraries, shifting them from traditional storehouses of physical books into smart information hubs. By implementing AI-driven tools, such as automated cataloging systems, smart search algorithms, and conversational chatbots, libraries can drastically improve their workflow efficiency and resource discovery. Moreover, AI empowers librarians to provide hyper-personalized reference services and predict future user trends through data analytics. Ultimately, instead of replacing human professionals, AI serves as a powerful collaborator that enhances intellectual freedom and democratizes global access to knowledge."
+            </div>
+
+            <div class="trans-block myanmar-trans">
+                <strong>🇲🇲 မြန်မာပြန်ဆိုချက် (စံနမူနာ)</strong><br>
+                “ဉာဏ်ရည်တု (AI) ကို ပေါင်းစပ်အသုံးပြုလာခြင်းသည် ခေတ်မီစာကြည့်တိုက်များ၏ ရှုခင်းကို အရှိန်အဟုန်ဖြင့် ပြောင်းလဲစေပြီး ရိုးရာရုပ်ဝတ္ထုစာအုပ်စသည့် သိုလှောင်ရုံများမှ တစ်ဆင့် ဉာဏ်ရည်ထက်မြက်သော သတင်းအချက်အလက်ဗဟိုဌာနများအဖြစ် ပြောင်းလဲပေးသည်။ အလိုအလျောက် ကတ်တလောက်ပြုစုသည့်စနစ်များ၊ ထက်မြက်သော ရှာဖွေရေး အယ်ဂိုရစ်သမ်များနှင့် စကားဝိုင်းပြုလုပ်နိုင်သော ချက်ဘော့များကဲ့သို့ AI ဖြင့်မောင်းနှင်သည့် ကိရိယာများကို အသုံးပြုခြင်းဖြင့် စာကြည့်တိုက်များသည် လုပ်ငန်းအသွားအလာ စွမ်းဆောင်ရည်နှင့် သုတရင်းမြစ်ရှာဖွေတွေ့ရှိမှုကို သိသိသာသာ တိုးတက်စေနိုင်သည်။ ထို့အပြင် AI သည် စာကြည့်တိုက်ပညာရှင်များအား ပုဂ္ဂိုလ်ရေးသီးသန့် အဆင့်မြင့် ရည်ညွှန်းဝန်ဆောင်မှုများ ပေးနိုင်ရန်နှင့် အချက်အလက်ခွဲခြမ်းစိတ်ဖြာမှုများမှတစ်ဆင့် အနာဂတ်အသုံးပြုသူ လိုအပ်ချက်များကို ကြိုတင်ခန့်မှန်းနိုင်ရန် အခွင့်အာဏာပေးသည်။ အဆုံးစွန်အားဖြင့် AI သည် လူသားပညာရှင်များကို အစားထိုးသူမဟုတ်ဘဲ၊ ဉာဏ်လွတ်လပ်ခွင့်ကို မြှင့်တင်ပေးပြီး အသိပညာသို့ ကမ္ဘာလုံးဆိုင်ရာ လက်လှမ်းမီနိုင်မှုကို ဒီမိုကရေစီဖြစ်စေသည့် အစွမ်းထက်သော ပူးပေါင်းဆောင်ရွက်သူအဖြစ် ဆောင်ရွက်သည်။”
+            </div>
+            <p style="margin-top: 0.8rem; font-style: italic; color: var(--text-muted);">✅ ဝင်ခွင့်စာမေးပွဲအတွက် သော့ချက်စာပိုဒ် - AI နှင့် စာကြည့်တိုက်အကြောင်း အသုံးဝင်သော ဘာသာပြန်ဖြစ်သည်။</p>
+        </div>
+    </div>
+
+    <!-- TAB 4: Library Essay (ENGLISH VERSION) -->
+    <div id="tab4" class="tab-panel">
+        <div class="card">
+            <h2>📝 Library Essay – The Role of Libraries in the Knowledge Society</h2>
+            <div class="essay-text">
+                <strong>Paragraph 1 – The Modern Knowledge Hub</strong><br>
+                A library is no longer merely a storage place for physical books; it has transformed into a dynamic knowledge hub and the backbone of lifelong learning. Today, libraries systematically collect, organize, and preserve human knowledge, making it accessible to diverse communities. By offering a wide range of resources—from historical manuscripts to digital databases—libraries provide democratic access to information, bridging the digital divide and fostering an informed citizenry.
+            </div>
+            <div class="essay-text">
+                <strong>Paragraph 2 – Organization and Technology Integration</strong><br>
+                The core management of a library relies heavily on Information and Communication Technology (ICT) and standardized cataloging rules (such as MARC21 and RDA). Using modern library software (e.g., Koha, SLiMS), libraries can efficiently manage automated circulation, remote user access, and digital repositories. These technologies turn traditional spaces into smart information centers that serve both on-site readers and remote users worldwide.
+            </div>
+            <div class="essay-text">
+                <strong>Paragraph 3 – Research and Intellectual Freedom</strong><br>
+                Ultimately, the goal of a library is to deliver the right information to the right user at the right time. Libraries promote critical thinking, media literacy, and cultural preservation. They play an indispensable role in societal development by empowering individuals with free access to knowledge, ensuring that information is not only preserved for future generations but also actively used for progress.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        📖 စာကြည့်တိုက်နှင့် သုတပညာ ဝင်ခွင့်စာမေးပွဲ လမ်းညွှန် — အခြေခံသဘောတရားများ၊ စာဆိုစာရင်းနှင့် အက်ဆေး (အင်္ဂလိပ်)
+    </footer>
+</div>
+
+<script>
+    // ---------- 100 Myanmar Literary Figures Dataset ----------
+    const authorsList = [
+        {no:1, name:"အမတ်ကြီး ရာဇသူ", work:"ဝေဿန္တရာပျို့ (ပုဂံခေတ်ဦး)", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:2, name:"ရှင်ဥတ္တမကျော်", work:"ရှင်ဥတ္တမကျော်တောလား", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:3, name:"ရှင်မဟာရဋ္ဌသာရ", work:"ကိုးခန်းပျို့၊ သံဝရပျို့", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:4, name:"ရှင်မဟာသီလဝံသ", work:"ပါရမီတော်ခန်းပျို့၊ ရာဇဝင်ကျော်", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:5, name:"ရှင်တေဇောသာရ", work:"ရွှေဟင်္သာမင်းပျို့", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:6, name:"စိန္တကျော်သူ", work:"ရတုစုများ၊ ဦးဩဘုရားတိုင်", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:7, name:"ရှင်သံခို", work:"ရတုကဗျာများ", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:8, name:"ပဒေသရာဇာ", work:"သူဆင်းရဲသားထတ္ထီယာချင်း", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:9, name:"တွင်းသင်းတိုက်ဝန် မဟာစည်သူ", work:"တွင်းသင်းမြန်မာရာဇဝင်သစ်", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:10, name:"ဦးဩဘာသ", work:"မဟာဇနကပျို့၊ ဝေဿန္တရာဇာတ်တော်ကြီး", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:11, name:"လက်ဝဲသုန္ဒရအမတ်", work:"မဲဇာတောင်ခြေရတု", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:12, name:"စည်သူပန်းထွေး", work:"အိုင်ချင်းကဗျာများ", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:13, name:"လူဦးမင်း", work:"ရတန်းကဗျာ၊ ရတုများ", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:14, name:"ဦးတိုး", work:"ရာမရကန်", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:15, name:"ရွှေတောင်နန္ဒသူ", work:"ငရဲလားမင်းပျို့", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:16, name:"မဟာအတုလမင်းကြီး", work:"အာသောကာရာမမော်ကွန်း", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:17, name:"မြဝတီမင်းကြီးဦးစ", work:"အီနောင်ဇာတ်တော်ကြီး", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:18, name:"ဦးကြင်ဥ", work:"ပဒုမပြဇာတ်၊ ဝေဿန္တရာပြဇာတ်", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:19, name:"ဖိုးသူတော်ဦးမင်း", work:"လူပြက်ကဗျာများ", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:20, name:"မုန်တိုင်ပင်ဆရာတော်", work:"မုန်တိုင်ပင်မော်ကွန်း", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:21, name:"လှိုင်ထိပ်ခေါင်တင်", work:"နာခံတော်ရှာပုံတော်", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:22, name:"ကန်တော်မင်းကျောင်းဆရာတော်", work:"လောကသာရပျို့", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:23, name:"ဆရာတော် ဦးဗုဓ်", work:"ဝိနည်းဒေသနာကျမ်းများ", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:24, name:"စာဆိုတော် ဦးပုည", work:"ဆဒ္ဒန်ဆင်မင်းပြဇာတ်", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:25, name:"ရာဇဓာတုကလျာ", work:"ရတုကဗျာစုများ", era:"ပုဂံ-ကုန်းဘောင်ခေတ်"},
+        {no:26, name:"သခင်ကိုယ်တော်မှိုင်း", work:"မှိုင်းဋီကာ၊ မှာတော်ပုံဝတ္ထု", era:"ကိုလိုနီခေတ်"},
+        {no:27, name:"လယ်တီဆရာတော်", work:"ပရမတ္ထဒီပနီ", era:"ကိုလိုနီခေတ်"},
+        {no:28, name:"မဟာဆွေ", work:"တို့ဗမာဝတ္ထု၊ သူပုန်ကြီး", era:"ကိုလိုနီခေတ်"},
+        {no:29, name:"ပီမိုးနင်း", work:"နေရီရီဝတ္ထု၊ ပညာရှိကြီးဖြစ်ရန်နည်း", era:"ကိုလိုနီခေတ်"},
+        {no:30, name:"ဂျာနယ်ကျော် ဦးချစ်မောင်", work:"သူကမ္ဘာနှင့်ငါ့ကမ္ဘာ", era:"ကိုလိုနီခေတ်"},
+        {no:31, name:"ဂျာနယ်ကျော် မမလေး", work:"ကမ္ဘာမြေနှင့်သူ့အသည်း", era:"ကိုလိုနီခေတ်"},
+        {no:32, name:"လယ်တီပဏ္ဍိတ ဦးမောင်ကြီး", work:"တဗင်ရွှေထီးဝတ္ထုကြီး", era:"ကိုလိုနီခေတ်"},
+        {no:33, name:"ဝဇီရဗုဒ္ဓိ ဦးဖိုးစိန်", work:"ဝဇီရဗုဒ္ဓိအဘိဓာန်", era:"ကိုလိုနီခေတ်"},
+        {no:34, name:"ဇော်ဂျီ", work:"ရသစာပေနိဒါန်း၊ ဟန်လင်းဂူကဗျာ", era:"ကိုလိုနီခေတ်"},
+        {no:35, name:"မင်းသုဝဏ်", work:"ပျဉ်းမငုတ်တိုကဗျာ", era:"ကိုလိုနီခေတ်"},
+        {no:36, name:"ဦးဖေမောင်တင်", work:"မြန်မာစာပေသမိုင်း", era:"ကိုလိုနီခေတ်"},
+        {no:37, name:"ဆရာကြီး ရွှေဥဒေါင်း", work:"ရတနာပုံဝတ္ထု", era:"ကိုလိုနီခေတ်"},
+        {no:38, name:"ဒဂုန်ရွှေမျှား", work:"ကမ္ဘာပတ်ခဲ့သူ", era:"ကိုလိုနီခေတ်"},
+        {no:39, name:"သခင်ဘသောင်း", work:"ပန်းသာမလေးဝတ္ထု", era:"ကိုလိုနီခေတ်"},
+        {no:40, name:"ကြီးပွားရေး ဦးစိန်", work:"အောင်မြင်ရေးဆောင်းပါးများ", era:"ကိုလိုနီခေတ်"},
+        {no:41, name:"လူထုဦးလှ", work:"လှောင်ချိုင့်တွင်းမှငှက်ငယ်များ", era:"ကိုလိုနီခေတ်"},
+        {no:42, name:"လူထုဒေါ်အမာ", work:"အောင်ဗလ၊ ဖိုးစိန်", era:"ကိုလိုနီခေတ်"},
+        {no:43, name:"သိပ္ပံမောင်ဝ", work:"ခေတ်စမ်းစာပေ", era:"ကိုလိုနီခေတ်"},
+        {no:44, name:"သိန်းဖေမြင့်", work:"လမ်းစပေါ်ပြီဝတ္ထု", era:"ကိုလိုနီခေတ်"},
+        {no:45, name:"ကုသ (ဦးတိုးအောင်)", work:"ခေတ်စမ်းကဗျာများ", era:"ကိုလိုနီခေတ်"},
+        {no:46, name:"ရဲထွတ်", work:"ကိုလိုနီခေတ် တော်လှန်ရေးကဗျာ", era:"ကိုလိုနီခေတ်"},
+        {no:47, name:"ဗန်းမော်တင်အောင်", work:"ငရဲပန်း၊ မမကြီး", era:"ကိုလိုနီခေတ်"},
+        {no:48, name:"ဒဂုန်တာရာ", work:"မေ၊ စမ်းရေအိုင်", era:"ကိုလိုနီခေတ်"},
+        {no:49, name:"သာဒူး", work:"အငိုလွယ်သည်", era:"ကိုလိုနီခေတ်"},
+        {no:50, name:"မောင်ထင်", work:"ငဘဝတ္ထု", era:"ကိုလိုနီခေတ်"},
+        {no:51, name:"ဒေါက်တာထင်အောင်", work:"Burmese Folk Tales", era:"ကိုလိုနီခေတ်"},
+        {no:52, name:"ကာတွန်းဦးဘဂျမ်း", work:"သရော်စာများ", era:"ကိုလိုနီခေတ်"},
+        {no:53, name:"မြသန်းတင့်", work:"ဓားတောင်ကိုကျော်၍", era:"မျက်မှောက်ခေတ်"},
+        {no:54, name:"ခင်နှင်းယု", work:"ကြေးမုံရိပ်သွင်", era:"မျက်မှောက်ခေတ်"},
+        {no:55, name:"မောင်သာနိုး", work:"ထင်းရှူးပင်ရိပ်ကဗျာများ", era:"မျက်မှောက်ခေတ်"},
+        {no:56, name:"တက္ကသိုလ်ဘုန်းနိုင်", work:"ညီမလေးကဗျာ", era:"မျက်မှောက်ခေတ်"},
+        {no:57, name:"မောင်စွမ်းရည်", work:"ကဗျာဝေဖန်ရေးကျမ်း", era:"မျက်မှောက်ခေတ်"},
+        {no:58, name:"တင်မိုး", work:"ဖန်မီးအိမ်ကဗျာများ", era:"မျက်မှောက်ခေတ်"},
+        {no:59, name:"ကြည်အောင်", work:"ခေတ်ပေါ်ကဗျာရှည်များ", era:"မျက်မှောက်ခေတ်"},
+        {no:60, name:"အောင်သင်း", work:"နှလုံးသားကိုဆွဲကိုင်လှုပ်ရမ်းခြင်း", era:"မျက်မှောက်ခေတ်"},
+        {no:61, name:"ခင်မောင်ဇော်(ကေ)", work:"မြန်မာ့ယဉ်ကျေးမှုဆောင်းပါး", era:"မျက်မှောက်ခေတ်"},
+        {no:62, name:"သိပ္ပံမှူးတင်", work:"စာကြည့်တိုက်ပညာဆောင်းပါး", era:"မျက်မှောက်ခေတ်"},
+        {no:63, name:"နန္ဒာသိန်းဇံ", work:"ခရီးဝေးနှင်နှင်", era:"မျက်မှောက်ခေတ်"},
+        {no:64, name:"ချစ်စံဝင်း", work:"သမိုင်းရှာပုံတော်", era:"မျက်မှောက်ခေတ်"},
+        {no:65, name:"မောင်စင်ကြယ်", work:"စာကြည့်တိုက်နှင့်သုတပညာစာတမ်း", era:"မျက်မှောက်ခေတ်"},
+        {no:66, name:"တိုက်စိုး", work:"ယဉ်ကျေးမှုစာစု", era:"မျက်မှောက်ခေတ်"},
+        {no:67, name:"မင်းယုဝေ", work:"ရေခဲတောင်ကပန်းပွင့်", era:"မျက်မှောက်ခေတ်"},
+        {no:68, name:"သန်းဝင်းလှိုင်", work:"စာပေနိုဘယ်လ်ဆုရှင်များ", era:"မျက်မှောက်ခေတ်"},
+        {no:69, name:"မောင်ဒီ", work:"ခေတ်ပေါ်ကဗျာနှင့်ပန်းချီ", era:"မျက်မှောက်ခေတ်"},
+        {no:70, name:"အောင်ဝေး", work:"ခေတ်ပေါ်ကဗျာရှည်", era:"မျက်မှောက်ခေတ်"},
+        {no:71, name:"နေဝင်းမြင့်", work:"ကတ္တီပါဖိနပ်ကေသီ", era:"မျက်မှောက်ခေတ်"},
+        {no:72, name:"မောင်ဝဏ္ဏ", work:"အငြိမ့်ဝတ္ထု", era:"မျက်မှောက်ခေတ်"},
+        {no:73, name:"ပါရဂူ", work:"မဟာဂန္ဒီ(ဘာသာပြန်)", era:"မျက်မှောက်ခေတ်"},
+        {no:74, name:"မောင်စူးစမ်း", work:"ကမ္ဘာ့အမြင်", era:"မျက်မှောက်ခေတ်"},
+        {no:75, name:"ကျော်ဝင်း", work:"နည်းပညာခေတ်နှင့်လူသားဝါဒ", era:"မျက်မှောက်ခေတ်"},
+        {no:76, name:"ဖေမြင့်", work:"အောင်မြင်မှုရွှေတံခါး", era:"မျက်မှောက်ခေတ်"},
+        {no:77, name:"ချစ်ဦးညို", work:"လင်္ကာဒီပချစ်သူ", era:"မျက်မှောက်ခေတ်"},
+        {no:78, name:"ဂျူး", work:"အမှတ်တရ", era:"မျက်မှောက်ခေတ်"},
+        {no:79, name:"နုနုရည် (အင်းဝ)", work:"မြစိမ်းပြာရောင်ရွှေပြည်စိုး", era:"မျက်မှောက်ခေတ်"},
+        {no:80, name:"ခင်ခင်ထူး", work:"မအိမ်ကံ", era:"မျက်မှောက်ခေတ်"},
+        {no:81, name:"ဆောင်းဝင်းလတ်", work:"စာအုပ်ကမ္ဘာ", era:"မျက်မှောက်ခေတ်"},
+        {no:82, name:"ဒေါက်တာကျော်စိန်", work:"စိတ်ပညာနှင့်လူမှုဘဝ", era:"မျက်မှောက်ခေတ်"},
+        {no:83, name:"ဒေါက်တာခင်မောင်ညို", work:"နာနိုနည်းပညာဆောင်းပါး", era:"မျက်မှောက်ခေတ်"},
+        {no:84, name:"တင်ညွန့်", work:"စာအုပ်ဒီဇိုင်းနှင့်ထုတ်ဝေခြင်း", era:"မျက်မှောက်ခေတ်"},
+        {no:85, name:"မစန္ဒာ", work:"အရိပ် (ဘာသာပြန်)", era:"မျက်မှောက်ခေတ်"},
+        {no:86, name:"မြတ်ငြိမ်း", work:"ပါပီယွန်(ဘာသာပြန်)", era:"မျက်မှောက်ခေတ်"},
+        {no:87, name:"ကျော်ဆန်းမင်း", work:"သုတပညာသတင်းအချက်အလက်", era:"မျက်မှောက်ခေတ်"},
+        {no:88, name:"မောင်ပေါ်ထွန်း", work:"ကမ္ဘာဦးအစက ပြိုင်ဘက်များ", era:"မျက်မှောက်ခေတ်"},
+        {no:89, name:"ကေမြူး", work:"ခေတ်ပေါ်ကဗျာနှင့်ဝေဖန်ရေး", era:"မျက်မှောက်ခေတ်"},
+        {no:90, name:"သိုက်ထွန်းသက်", work:"သမိုင်းနောက်ခံဝတ္ထု", era:"မျက်မှောက်ခေတ်"},
+        {no:91, name:"မင်းလူ", work:"အမုန်းသက်သက်ဝတ္ထုတို", era:"မျက်မှောက်ခေတ်"},
+        {no:92, name:"ရွှေဥမင်", work:"ခေတ်ပြိုင်ကဗျာစုများ", era:"မျက်မှောက်ခေတ်"},
+        {no:93, name:"ဒေါ်မြင့်မြင့်ခင်", work:"ပြာသာဒ်လှေကားထစ်များ", era:"မျက်မှောက်ခေတ်"},
+        {no:94, name:"ဇင်ဗိုလ်ထက်", work:"မြန်မာပြန်ကြားရေးနည်းပညာ", era:"မျက်မှောက်ခေတ်"},
+        {no:95, name:"ကိုလေး (ချမ်းမြင့်)", work:"ခရမ်းရောင်နှင်းဆီ", era:"မျက်မှောက်ခေတ်"},
+        {no:96, name:"ကြည်ကြည်ဌေး", work:"ရွှေဝါရောင်လမင်း", era:"မျက်မှောက်ခေတ်"},
+        {no:97, name:"အေးကျော်", work:"ဒစ်ဂျစ်တယ်စာကြည့်တိုက်", era:"မျက်မှောက်ခေတ်"},
+        {no:98, name:"နေမျိုးလွင်", work:"မျက်မှောက်စာပေလှုပ်ရှားမှု", era:"မျက်မှောက်ခေတ်"},
+        {no:99, name:"မောင်ငုဝါ", work:"ဆယ့်နှစ်လရာသီဝတ္ထုတို", era:"မျက်မှောက်ခေတ်"},
+        {no:100, name:"အောင်မင်းဂျမ်း", work:"ရုပ်ရှင်နှင့်စာပေဆွေးနွေးခန်း", era:"မျက်မှောက်ခေတ်"}
+    ];
+
+    function renderLitTable(filterText = "") {
+        const tbody = document.getElementById("litTableBody");
+        tbody.innerHTML = "";
+        const filtered = authorsList.filter(item => 
+            item.name.toLowerCase().includes(filterText) || 
+            item.work.toLowerCase().includes(filterText)
+        );
+        filtered.forEach(a => {
+            const row = `<tr>
+                <td style="width:55px;">${a.no}</td>
+                <td><strong>${a.name}</strong></td>
+                <td>${a.work}</td>
+                <td>${a.era}</td>
+            </tr>`;
+            tbody.insertAdjacentHTML('beforeend', row);
+        });
+        if(filtered.length === 0){
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">✨ ရှာဖွေမှုတွင် စာဆိုတော် မတွေ့ပါ။ အခြားအမည်ဖြင့် စမ်းပါ။</td></tr>';
+        }
+    }
+
+    document.getElementById("authorSearch").addEventListener("input", (e) => {
+        renderLitTable(e.target.value.trim().toLowerCase());
+    });
+    renderLitTable("");
+
+    // TABS logic
+    const tabs = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    function activateTab(tabId) {
+        panels.forEach(panel => panel.classList.remove("active"));
+        document.getElementById(tabId).classList.add("active");
+        tabs.forEach(btn => {
+            const btnTab = btn.getAttribute("data-tab");
+            if(btnTab === tabId) btn.classList.add("active");
+            else btn.classList.remove("active");
+        });
+    }
+
+    tabs.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetTab = btn.getAttribute("data-tab");
+            if(targetTab) activateTab(targetTab);
+        });
+    });
+</script>
+</body>
+</html>
